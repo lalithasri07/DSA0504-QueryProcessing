@@ -1,0 +1,463 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMI86OcYCW9v7ehztSNxEwA",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/lalithasri07/DSA0504-QueryProcessing/blob/main/ClassPractical\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "aAkA0IkK-5YD",
+        "outputId": "02b48eae-0499-455e-82aa-55e44d5eda13"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "    Name  Mark   Age\n",
+            "0   Arun  85.0  20.0\n",
+            "1  Priya  90.0  21.0\n",
+            "3  Rahul   0.0  22.0\n",
+            "4  Sneha  88.0   0.0\n",
+            "5      0  76.0  19.0\n"
+          ]
+        }
+      ],
+      "source": [
+        "import pandas as pd\n",
+        "df=pd.read_csv(\"student.csv\")\n",
+        "df=df.drop_duplicates()\n",
+        "df=df.fillna(0)\n",
+        "print(df.head())\n",
+        "df.to_csv(\"cleaned_students.csv\",index=False)\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "data={\n",
+        "    \"Name\" : [\"arun\",\"priya\",\"arun\"],\n",
+        "    \"Mark\" : [85,90,85]\n",
+        "}\n",
+        "df=pd.DataFrame(data)\n",
+        "df=df.drop_duplicates()\n",
+        "print(df)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "BBz5LRDg_xXt",
+        "outputId": "52e9132e-6519-4e7d-e5df-9b79181fbc54"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "    Name  Mark\n",
+            "0   arun    85\n",
+            "1  priya    90\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "df=pd.read_csv(\"sales.csv\")\n",
+        "print(df.head())\n",
+        "print(df.isnull().sum())\n",
+        "print(df.describe())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "zt2dyUFHAQq-",
+        "outputId": "eab26704-5aaf-4674-f963-5bc4c0dab024"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "   Order_ID   Product  Quantity  Price  Sales\n",
+            "0       101       Pen        10     10    100\n",
+            "1       102  Notebook         5     50    250\n",
+            "2       103    Pencil        20      5    100\n",
+            "3       104       Bag         2    500   1000\n",
+            "4       105       Pen        15     10    150\n",
+            "Order_ID    0\n",
+            "Product     0\n",
+            "Quantity    0\n",
+            "Price       0\n",
+            "Sales       0\n",
+            "dtype: int64\n",
+            "         Order_ID   Quantity       Price        Sales\n",
+            "count    6.000000   6.000000    6.000000     6.000000\n",
+            "mean   103.500000   9.166667  115.833333   326.666667\n",
+            "std      1.870829   7.194906  193.194634   344.770455\n",
+            "min    101.000000   2.000000    5.000000   100.000000\n",
+            "25%    102.250000   3.500000   10.000000   112.500000\n",
+            "50%    103.500000   7.500000   30.000000   200.000000\n",
+            "75%    104.750000  13.750000  102.500000   332.500000\n",
+            "max    106.000000  20.000000  500.000000  1000.000000\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "name=\"hasxni\"\n",
+        "age=20\n",
+        "mark=85.5\n",
+        "print(name)\n",
+        "print(age)\n",
+        "print(mark)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "QjImR-e8Aw3w",
+        "outputId": "d3fd1960-cecd-48dc-9583-dd56c0134121"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "hasxni\n",
+            "20\n",
+            "85.5\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "df=pd.read_csv(\"/content/messy_ecommerce_sales_1000.csv\")\n",
+        "print(df.head())\n",
+        "print(df.isnull().sum())\n",
+        "print(df.describe())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "I4TBwS2-CCg3",
+        "outputId": "955e4f7b-81cb-4fe5-9bac-5e8060584a32"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "   Order_ID  Order_Date Customer_ID Customer_Name       City Product_Category  \\\n",
+            "0  ORD10001  2025-01-11    CUST1006  Customer_189  HYDERABAD             Home   \n",
+            "1  ORD10002  2025-04-08    CUST1109  Customer_170  Hyderabad            Books   \n",
+            "2  ORD10003  2025-03-12    CUST1121  Customer_209      Salem      Electronics   \n",
+            "3  ORD10004  2025-12-30    CUST1010   Customer_79     Trichy             Home   \n",
+            "4  ORD10005  2025-02-27    CUST1091  Customer_146     Trichy             Home   \n",
+            "\n",
+            "    Product_Name  Quantity  Unit_Price  Discount_Percent Payment_Mode  \\\n",
+            "0          Mixer         4       299.0                10  Credit Card   \n",
+            "1  Python Basics         5       299.0                 5  Credit Card   \n",
+            "2         Laptop         4     45999.0                15         Cash   \n",
+            "3   Cookware Set         4      2499.0                 0  Credit Card   \n",
+            "4           Lamp         3       199.0                 5   debit card   \n",
+            "\n",
+            "  Order_Status  Total_Amount  \n",
+            "0    Delivered       1076.40  \n",
+            "1      Shipped       1420.25  \n",
+            "2    Delivered     156396.60  \n",
+            "3      Pending       9996.00  \n",
+            "4    Delivered        567.15  \n",
+            "Order_ID             0\n",
+            "Order_Date           0\n",
+            "Customer_ID          0\n",
+            "Customer_Name       18\n",
+            "City                15\n",
+            "Product_Category     0\n",
+            "Product_Name         0\n",
+            "Quantity             0\n",
+            "Unit_Price          12\n",
+            "Discount_Percent     0\n",
+            "Payment_Mode        12\n",
+            "Order_Status         0\n",
+            "Total_Amount         0\n",
+            "dtype: int64\n",
+            "          Quantity    Unit_Price  Discount_Percent   Total_Amount\n",
+            "count  1010.000000    998.000000       1010.000000    1010.000000\n",
+            "mean      3.048515   7180.763527         12.480198   19489.811980\n",
+            "std       1.415132  13674.179964          8.579027   41965.020716\n",
+            "min       1.000000    199.000000          0.000000     149.250000\n",
+            "25%       2.000000    499.000000          5.000000    1076.400000\n",
+            "50%       3.000000    999.000000         10.000000    3196.000000\n",
+            "75%       4.000000   4999.000000         20.000000   11247.187500\n",
+            "max       5.000000  45999.000000         25.000000  218495.250000\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import csv\n",
+        "with open(\"students.csv\",\"r\") as file:\n",
+        "  reader = csv.reader(file)\n",
+        "  for row in reader:\n",
+        "    print(row)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ecub06tiwUe3",
+        "outputId": "718c5684-99f2-40fc-d838-450e9dc9b1ea"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['stu_id', 'name', 'dept', 'age', 'marks']\n",
+            "['101', 'arun', 'cse', '20', '85']\n",
+            "['102', 'bala', 'it', '21', '90']\n",
+            "['103', 'divya', 'ece', '20', '88']\n",
+            "['104', 'kumar', 'cse', '22', '78']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as hasini\n",
+        "df=hasini.read_csv(\"students.csv\")\n",
+        "print(df)\n",
+        "print(df.head())\n",
+        "print(df.columns)\n",
+        "print(df.info())\n",
+        "print(df.describe())\n",
+        "print(df[df[\"marks\"]>80])\n",
+        "df.to_csv(\"new_students.csv\",index=False)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "wZT3v1zBx5jC",
+        "outputId": "6d94589d-b6ea-4e81-ee12-11c04c1a1234"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "   stu_id   name dept  age  marks\n",
+            "0     101   arun  cse   20     85\n",
+            "1     102   bala   it   21     90\n",
+            "2     103  divya  ece   20     88\n",
+            "3     104  kumar  cse   22     78\n",
+            "   stu_id   name dept  age  marks\n",
+            "0     101   arun  cse   20     85\n",
+            "1     102   bala   it   21     90\n",
+            "2     103  divya  ece   20     88\n",
+            "3     104  kumar  cse   22     78\n",
+            "Index(['stu_id', 'name', 'dept', 'age', 'marks'], dtype='object')\n",
+            "<class 'pandas.core.frame.DataFrame'>\n",
+            "RangeIndex: 4 entries, 0 to 3\n",
+            "Data columns (total 5 columns):\n",
+            " #   Column  Non-Null Count  Dtype \n",
+            "---  ------  --------------  ----- \n",
+            " 0   stu_id  4 non-null      int64 \n",
+            " 1   name    4 non-null      object\n",
+            " 2   dept    4 non-null      object\n",
+            " 3   age     4 non-null      int64 \n",
+            " 4   marks   4 non-null      int64 \n",
+            "dtypes: int64(3), object(2)\n",
+            "memory usage: 292.0+ bytes\n",
+            "None\n",
+            "           stu_id        age      marks\n",
+            "count    4.000000   4.000000   4.000000\n",
+            "mean   102.500000  20.750000  85.250000\n",
+            "std      1.290994   0.957427   5.251984\n",
+            "min    101.000000  20.000000  78.000000\n",
+            "25%    101.750000  20.000000  83.250000\n",
+            "50%    102.500000  20.500000  86.500000\n",
+            "75%    103.250000  21.250000  88.500000\n",
+            "max    104.000000  22.000000  90.000000\n",
+            "   stu_id   name dept  age  marks\n",
+            "0     101   arun  cse   20     85\n",
+            "1     102   bala   it   21     90\n",
+            "2     103  divya  ece   20     88\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import json\n",
+        "data={\n",
+        "    \"student_id\":101,\n",
+        "    \"name\":\"arun\",\n",
+        "    \"dept\":\"cse\",\n",
+        "    \"marks\":85\n",
+        "}\n",
+        "json_data=json.dumps(data,indent=4)\n",
+        "print(json_data)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "KanWqXEQ2PeA",
+        "outputId": "16ed327b-64cf-44e4-bab3-20ecc9d0c1eb"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "{\n",
+            "    \"student_id\": 101,\n",
+            "    \"name\": \"arun\",\n",
+            "    \"dept\": \"cse\",\n",
+            "    \"marks\": 85\n",
+            "}\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(data[\"name\"])\n",
+        "print(data[\"marks\"])\n",
+        "print(data[\"dept\"])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "VrpPMYib3v77",
+        "outputId": "463ea66d-08c2-424a-e36b-3e046e6b9ed0"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "arun\n",
+            "85\n",
+            "cse\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import json\n",
+        "with open()"
+      ],
+      "metadata": {
+        "id": "k0b3qm1F5HHH"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import xml.etree.ElementTree as ET\n",
+        "tree=ET.parse(\"students.xml\")\n",
+        "root=tree.getroot()\n",
+        "for student in root.findall(\"student\"):\n",
+        "  name=student.find(\"name\").text\n",
+        "  department=student.find(\"department\").text\n",
+        "  marks=student.find(\"marks\").text\n",
+        "  print(name,department,marks)"
+      ],
+      "metadata": {
+        "id": "zHHTV49z_rS5",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "892dd6a4-bae7-4aa5-a945-a60dfb2d2cd5"
+      },
+      "execution_count": 18,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Arun CSE 85\n",
+            "Bala IT 90\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import xml.etree.ElementTree as ET\n",
+        "root = ET.Element(\"student\")\n",
+        "name = ET.SubElement(root, \"name\")\n",
+        "name.text = \"Arun\"\n",
+        "department = ET.SubElement(root, \"department\")\n",
+        "department.text = \"CSE\"\n",
+        "tree = ET.ElementTree(root)\n",
+        "tree.write(\"student.xml\")"
+      ],
+      "metadata": {
+        "id": "3CviG6yFCHqz"
+      },
+      "execution_count": 19,
+      "outputs": []
+    }
+  ]
+}
